@@ -1,60 +1,125 @@
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>
-
-int main() {
-    // ===== Step 1: Input Strings =====
-    char str1[100], str2[100];
-    printf("Enter first string: ");
-    fgets(str1, sizeof(str1), stdin);
-    str1[strcspn(str1, "\n")] = 0;  // Remove newline
-
-    printf("Enter second string: ");
-    fgets(str2, sizeof(str2), stdin);
-    str2[strcspn(str2, "\n")] = 0;
-
-    // ===== Step 2: Display Header =====
-    printf("\n--- STRING FUNCTIONS DEMO ---\n\n");
-
-    // ===== Step 3: Length of Strings =====
-    printf("Length of first string: %lu\n", strlen(str1));
-    printf("Length of second string: %lu\n\n", strlen(str2));
-
-    // ===== Step 4: Copy String =====
-    char copyStr[100];
-    strcpy(copyStr, str1);
-    printf("Copy of first string: %s\n", copyStr);
-
-    // ===== Step 5: Concatenate Strings =====
-    strcat(str1, str2);
-    printf("Concatenated string: %s\n", str1);
-
-    // ===== Step 6: Compare Strings =====
-    int cmp = strcmp(copyStr, str2);
-    if(cmp == 0)
-        printf("Strings are equal\n");
-    else if(cmp < 0)
-        printf("First string is less than second string\n");
-    else
-        printf("First string is greater than second string\n");
-
-    // ===== Step 7: Reverse String =====
-    int len = strlen(copyStr);
-    printf("Reverse of first string: ");
-    for(int i = len-1; i >= 0; i--) {
-        putchar(copyStr[i]);
-    }
-    printf("\n");
-
-    // ===== Step 8: Uppercase Conversion =====
-    for(int i=0; copyStr[i]; i++)
-        copyStr[i] = toupper(copyStr[i]);
-    printf("Uppercase first string: %s\n", copyStr);
-
-    // ===== Step 9: Lowercase Conversion =====
-    for(int i=0; str2[i]; i++)
-        str2[i] = tolower(str2[i]);
-    printf("Lowercase second string: %s\n", str2);
-
-    return 0;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>String Handling Demo</title>
+<style>
+/* --- Body & Layout --- */
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
 }
+
+/* --- Container --- */
+.container {
+    background: rgba(0,0,0,0.7);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.5);
+    width: 100%;
+    max-width: 900px;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+/* --- Headers --- */
+h1 {
+    text-align: center;
+    color: #00ffd5;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    animation: slideDown 1s ease forwards;
+}
+
+/* --- Code block --- */
+.code-box {
+    background: rgba(0,0,0,0.85);
+    border-left: 5px solid #00ffea;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    overflow-x: auto;
+    animation: fadeIn 2s ease forwards;
+}
+
+/* Highlight keywords */
+.keyword { color: #ffd700; font-weight: bold; }
+.func { color: #00ffea; font-weight: bold; }
+.comment { color: #7fff00; font-style: italic; }
+
+/* --- Output box --- */
+.output-box {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    line-height: 1.6;
+    animation: fadeIn 2.5s ease forwards;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from {opacity:0;} to {opacity:1;}
+}
+@keyframes slideDown {
+    from {transform: translateY(-30px); opacity:0;} 
+    to {transform: translateY(0); opacity:1;}
+}
+
+/* --- Highlight effect for output lines --- */
+.output-line {
+    opacity: 0;
+    animation: lineAppear 0.5s forwards;
+    animation-delay: var(--delay);
+}
+@keyframes lineAppear {
+    from {opacity: 0; transform: translateX(-20px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Advanced String Handling Demo (C)</h1>
+
+    <!-- Code Section -->
+    <div class="code-box">
+<pre>
+<span class="comment">// Step 1: Input Strings</span>
+<span class="keyword">char</span> str1[100], str2[100];
+<span class="func">printf</span>("Enter first string: ");
+<span class="func">fgets</span>(str1, 100, stdin);
+<span class="func">printf</span>("Enter second string: ");
+<span class="func">fgets</span>(str2, 100, stdin);
+
+<span class="comment">// Step 2: String Operations</span>
+<span class="func">strcpy</span>(copyStr, str1);
+<span class="func">strcat</span>(str1, str2);
+<span class="func">strcmp</span>(copyStr, str2);
+<span class="func">toupper</span>(copyStr);
+<span class="func">tolower</span>(str2);
+</pre>
+    </div>
+
+    <!-- Output Section -->
+    <div class="output-box">
+        <div class="output-line" style="--delay:0.2s;">Enter first string: <strong>Hello</strong></div>
+        <div class="output-line" style="--delay:0.4s;">Enter second string: <strong>World</strong></div>
+        <div class="output-line" style="--delay:0.6s;">Length of first string: 5</div>
+        <div class="output-line" style="--delay:0.8s;">Length of second string: 5</div>
+        <div class="output-line" style="--delay:1.0s;">Copy of first string: Hello</div>
+        <div class="output-line" style="--delay:1.2s;">Concatenated string: HelloWorld</div>
+        <div class="output-line" style="--delay:1.4s;">Comparison result: First string is less than second string</div>
+        <div class="output-line" style="--delay:1.6s;">Reverse of first string: olleH</div>
+        <div class="output-line" style="--delay:1.8s;">Uppercase first string: HELLO</div>
+        <div class="output-line" style="--delay:2.0s;">Lowercase second string: world</div>
+    </div>
+</div>
+</body>
+</html>
