@@ -3,6 +3,7 @@
 #include <ctype.h>
 
 int main() {
+    // ===== Step 1: Input Strings =====
     char str1[100], str2[100];
     printf("Enter first string: ");
     fgets(str1, sizeof(str1), stdin);
@@ -12,22 +13,23 @@ int main() {
     fgets(str2, sizeof(str2), stdin);
     str2[strcspn(str2, "\n")] = 0;
 
+    // ===== Step 2: Display Header =====
     printf("\n--- STRING FUNCTIONS DEMO ---\n\n");
 
-    // 1. String length
+    // ===== Step 3: Length of Strings =====
     printf("Length of first string: %lu\n", strlen(str1));
     printf("Length of second string: %lu\n\n", strlen(str2));
 
-    // 2. String copy
+    // ===== Step 4: Copy String =====
     char copyStr[100];
     strcpy(copyStr, str1);
     printf("Copy of first string: %s\n", copyStr);
 
-    // 3. String concatenation
+    // ===== Step 5: Concatenate Strings =====
     strcat(str1, str2);
     printf("Concatenated string: %s\n", str1);
 
-    // 4. String comparison
+    // ===== Step 6: Compare Strings =====
     int cmp = strcmp(copyStr, str2);
     if(cmp == 0)
         printf("Strings are equal\n");
@@ -36,7 +38,7 @@ int main() {
     else
         printf("First string is greater than second string\n");
 
-    // 5. String reverse
+    // ===== Step 7: Reverse String =====
     int len = strlen(copyStr);
     printf("Reverse of first string: ");
     for(int i = len-1; i >= 0; i--) {
@@ -44,12 +46,12 @@ int main() {
     }
     printf("\n");
 
-    // 6. Uppercase conversion
+    // ===== Step 8: Uppercase Conversion =====
     for(int i=0; copyStr[i]; i++)
         copyStr[i] = toupper(copyStr[i]);
     printf("Uppercase first string: %s\n", copyStr);
 
-    // 7. Lowercase conversion
+    // ===== Step 9: Lowercase Conversion =====
     for(int i=0; str2[i]; i++)
         str2[i] = tolower(str2[i]);
     printf("Lowercase second string: %s\n", str2);
